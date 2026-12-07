@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Lemon | Restaurant</title>
+
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Internal CSS: Clean, Simple & Easy to Edit -->
+    <style>
+        /* 1. Color Palette & Basic Reset */
+        :root {
+            --bg-light: #FAFAFA;
+            --olive: #2E473B;
+            --citrus: #F4CE14;
+            --charcoal: #222222;
+            --muted: #555555;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 2. Top Navigation Header */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid #EAEAEA;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--olive);
+            font-family: Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--olive);
+            text-decoration: underline;
+        }
+
+        /* 3. Split Hero Section (Left Text / Right Image) */
+        .hero {
+            background-color: var(--olive);
+            color: var(--white);
+            padding: 60px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--citrus);
+            color: var(--olive);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: #E5E5E5;
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--citrus);
+            color: var(--olive);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 1.5px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+        }
+
+        /* 4. Menu Section (2-Column Grid) */
+        .section {
+            padding: 64px 0;
+        }
+
+        .section-title {
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            color: var(--olive);
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .menu-card {
+            background-color: var(--white);
+            border: 1px solid #EAEAEA;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .menu-card h3 {
+            font-size: 1.05rem;
+            color: var(--charcoal);
+            margin-bottom: 4px;
+        }
+
+        .menu-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--olive);
+            font-size: 1.05rem;
+            white-space: nowrap;
+        }
+
+        /* 5. Side-by-Side Table Booking & Opening Hours */
+        .info-section {
+            background-color: #F2F2EE;
+            padding: 64px 0;
+        }
+
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 14px;
+            padding: 28px;
+            border: 1px solid #E5E5E5;
+        }
+
+        .card h2 {
+            font-family: Georgia, serif;
+            font-size: 1.6rem;
+            color: var(--olive);
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #CCCCCC;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .confirmation-msg {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            background-color: #E8F5E9;
+            color: var(--olive);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hours-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #EEEEEE;
+            font-size: 0.95rem;
+        }
+
+        .location-box {
+            background-color: var(--bg-light);
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* 6. Minimal Footer */
+        footer {
+            background-color: var(--olive);
+            color: var(--white);
+            text-align: center;
+            padding: 24px 0;
+            font-size: 0.9rem;
+        }
+
+        /* 7. Mobile Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-grid,
+            .menu-grid,
+            .two-col-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TOP HEADER -->
+    <header>
+        <div class="container nav-bar">
+            <a href="#" class="logo">
+                <!-- Simple SVG Lemon Icon -->
+                <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M27.8 8.2C24.2 4.6 17.5 4.2 12.1 7.6C10.9 8.4 9.2 8.2 8.1 9.3C7 10.4 7.2 12.1 6.4 13.3C3 18.7 3.4 25.4 7 29C10.6 32.6 17.3 33 22.7 29.6C23.9 28.8 25.6 29 26.7 27.9C27.8 26.8 27.6 25.1 28.4 23.9C31.8 18.5 31.4 11.8 27.8 8.2Z" fill="#F4CE14"/>
+                    <path d="M26.5 6.5C28.5 4.5 32 4.5 33 5.5C34 6.5 34 10 32 12C30 14 27.5 13 26.5 12C25.5 11 24.5 8.5 26.5 6.5Z" fill="#2E473B"/>
+                </svg>
+                LITTLE LEMON
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reserve">Reserve</a></li>
+                    <li><a href="#hours">Hours</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. SPLIT HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <!-- Left Side: Text & Buttons -->
+            <div>
+                <span class="badge">30% Off This Weekend</span>
+                <h1>Fresh Mediterranean & Indian Flavors</h1>
+                <p>
+                    Enjoy handcrafted wood-fired dishes, vibrant coastal spices, and fresh citrus recipes made daily by our family kitchen.
+                </p>
+                <div class="btn-group">
+                    <a href="#menu" class="btn btn-primary">View Menu</a>
+                    <a href="#reserve" class="btn btn-outline">Book a Table</a>
+                </div>
+            </div>
+
+            <!-- Right Side: Food Photo -->
+            <div class="hero-image">
+                <img 
+                    src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" 
+                    alt="Signature Mediterranean and Indian platter"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/2E473B/F4CE14?text=Little+Lemon+Platter';"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SIMPLE 2-COLUMN MENU SECTION -->
+    <section id="menu" class="section">
+        <div class="container">
+            <h2 class="section-title">Signature Menu</h2>
+            <p class="section-subtitle">Freshly prepared every day using local ingredients.</p>
+
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div>
+                        <h3>Lemon Herb Paneer Tikka</h3>
+                        <p>Chargrilled cottage cheese marinated in yogurt, rosemary, and lemon zest.</p>
+                    </div>
+                    <span class="price">₹340</span>
+                </div>
+
+                <div class="menu-card">
+                    <div>
+                        <h3>Grilled Chicken Skewers</h3>
+                        <p>Tender chicken skewers with garlic tahini sauce and warm pita bread.</p>
+                    </div>
+                    <span class="price">₹420</span>
+                </div>
+
+                <div class="menu-card">
+                    <div>
+                        <h3>Mediterranean Mezze Platter</h3>
+                        <p>Creamy hummus, smoky baba ganoush, olives, falafel, and flatbread.</p>
+                    </div>
+                    <span class="price">₹480</span>
+                </div>
+
+                <div class="menu-card">
+                    <div>
+                        <h3>Saffron Prawn Pasta</h3>
+                        <p>Penne tossed with coastal prawns, Kashmiri saffron cream, and parmesan.</p>
+                    </div>
+                    <span class="price">₹540</span>
+                </div>
+
+                <div class="menu-card">
+                    <div>
+                        <h3>Falafel & Hummus Bowl</h3>
+                        <p>Crispy chickpea falafel served over spiced rice, cucumber salad, and hummus.</p>
+                    </div>
+                    <span class="price">₹360</span>
+                </div>
+
+                <div class="menu-card">
+                    <div>
+                        <h3>Lemon Honey Cheesecake</h3>
+                        <p>Creamy baked cheesecake topped with tangy lemon curd and wild honey.</p>
+                    </div>
+                    <span class="price">₹260</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SIDE-BY-SIDE TABLE BOOKING & OPENING HOURS -->
+    <section id="reserve" class="info-section">
+        <div class="container two-col-grid">
+            
+            <!-- Left Card: Table Booking Form -->
+            <div class="card">
+                <h2>Book a Table</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="guestName">Your Name</label>
+                        <input type="text" id="guestName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingDate">Date</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guestCount">Number of Guests</label>
+                        <select id="guestCount">
+                            <option value="2 Guests">2 Guests</option>
+                            <option value="4 Guests">4 Guests</option>
+                            <option value="6 Guests">6 Guests</option>
+                            <option value="8 Guests">8 Guests</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Book Now</button>
+                </form>
+
+                <!-- Simple Confirmation Box -->
+                <div id="confirmationMsg" class="confirmation-msg"></div>
+            </div>
+
+            <!-- Right Card: Opening Hours & Location -->
+            <div id="hours" class="card">
+                <h2>Opening Hours</h2>
+                <ul class="hours-list">
+                    <li>
+                        <span>Monday – Friday</span>
+                        <strong>12:00 PM – 10:30 PM</strong>
+                    </li>
+                    <li>
+                        <span>Saturday – Sunday</span>
+                        <strong>11:30 AM – 11:30 PM</strong>
+                    </li>
+                </ul>
+
+                <div class="location-box">
+                    <strong>Location:</strong><br>
+                    14 Kasturi Rangan Road, Alwarpet, Chennai, Tamil Nadu 600018<br><br>
+                    <strong>Phone:</strong> +91 44 2811 4920
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. MINIMAL FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Little Lemon Restaurant • Chennai • Contact: hello@littlelemon.in</p>
+        </div>
+    </footer>
+
+    <!-- Tiny Optional Vanilla JS for Booking Confirmation -->
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('guestName').value;
+            const date = document.getElementById('bookingDate').value;
+            const guests = document.getElementById('guestCount').value;
+            const msgBox = document.getElementById('confirmationMsg');
+
+            msgBox.textContent = `Thank you, ${name}! Your table for ${guests} on ${date} is confirmed.`;
+            msgBox.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
