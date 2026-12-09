@@ -31,6 +31,7 @@ Publish the website in Localhost.
 
 
 ## OUTPUT:
+<img width="1137" height="703" alt="Screenshot 2026-12-09 184353" src="https://github.com/user-attachments/assets/16765df1-4bbd-4e73-bcb2-070102debd60" />
 
 
 ## RESULT:
